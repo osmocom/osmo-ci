@@ -27,7 +27,7 @@
 
               sudo /etc/osmo-ccid-firmware-tests/start-hook.sh
               FAIL=0
-              timeout 30m ./run-tests || FAIL=1
+              timeout -v 30m ./run-tests || FAIL=1
               sudo /etc/osmo-ccid-firmware-tests/stop-hook.sh
 
               exit $FAIL

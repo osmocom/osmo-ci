@@ -70,7 +70,7 @@
               git -C /linux.git -c color.ui=always log -1 --oneline {linux-repo-branch}
               git clone -q /linux.git -b {linux-repo-branch} /linux
               chown -R build:build /linux
-              timeout 10m su build -c /build/contrib/jenkins.sh
+              timeout -v 10m su build -c /build/contrib/jenkins.sh
             "
 
     wrappers:

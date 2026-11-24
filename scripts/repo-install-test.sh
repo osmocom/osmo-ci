@@ -105,7 +105,7 @@ qemu_start() {
 	prepare_img
 	find_free_ssh_port
 
-	(timeout 1h qemu-system-x86_64 \
+	(timeout -v 1h qemu-system-x86_64 \
 		-cpu host \
 		-device "virtio-net-pci,netdev=net" \
 		-display none \
@@ -120,7 +120,7 @@ qemu_start() {
 }
 
 qemu_ssh() {
-	timeout "${TIMEOUT:-1m}" \
+	timeout -v "${TIMEOUT:-1m}" \
 		sshpass -p root \
 		ssh \
 			-p "$SSH_PORT" \
@@ -132,7 +132,7 @@ qemu_ssh() {
 }
 
 qemu_scp() {
-	timeout "${TIMEOUT:-1m}" \
+	timeout -v "${TIMEOUT:-1m}" \
 		sshpass -p root \
 		scp \
 			-P "$SSH_PORT" \

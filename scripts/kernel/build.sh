@@ -15,7 +15,7 @@ podman run \
 	-v "$SCRIPT_DIR:/scripts/kernel/" \
 	-v "$PWD/output:/output" \
 	"$IMAGE" \
-	timeout 3h sh -exc "
+	timeout -v 3h sh -exc "
 		git config --global --add safe.directory /linux.git
 		git -C /linux.git log -1 --oneline $LINUX_REPO_BRANCH
 		git clone -q /linux.git -b $LINUX_REPO_BRANCH /linux

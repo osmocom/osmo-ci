@@ -105,7 +105,7 @@
     docker_img_aram_applet: 'registry.osmocom.org/osmocom-build/debian-bookworm-aram-applet'
     docker_img_rp2040: 'registry.osmocom.org/osmocom-build/debian-bookworm-rp2040'
     docker_img_pysim: 'registry.osmocom.org/osmocom-build/pysim-build'
-    timeout_cmd: '/usr/bin/timeout 30m'
+    timeout_cmd: '/usr/bin/timeout -v 30m'
     wrapper_cmd: '{timeout_cmd} /osmo-ci/scripts/wrapper_core_bt_on_error.sh'
     cmd: |
       docker pull {docker_img}

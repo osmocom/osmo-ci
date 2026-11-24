@@ -24,7 +24,7 @@ sleep 1
 if [ -n "$CAPTURE_BUS_ID" ]; then
 	echo "[start-hook] starting usbmon capture on bus $CAPTURE_BUS_ID"
 	modprobe usbmon
-	timeout 1h \
+	timeout -v 1h \
 		dumpcap \
 		-i usbmon"$CAPTURE_BUS_ID" \
 		-w logs/usbmon.pcapng \

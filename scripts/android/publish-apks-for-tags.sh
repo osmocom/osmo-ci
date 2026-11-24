@@ -115,7 +115,7 @@ build_apk() {
 		-v "$PWD:/build" \
 		-w /build \
 		"$DOCKER_IMAGE" \
-		timeout 60m contrib/jenkins.sh
+		timeout -v 60m contrib/jenkins.sh
 }
 
 publish_apk() {
