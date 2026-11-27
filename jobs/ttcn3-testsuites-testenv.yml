@@ -305,6 +305,12 @@
           timer: H 11 * * *
           email: jenkins-notifications@lists.osmocom.org acetcom@gmail.com
 
+      - ttcn3-scp-test-ogs:
+          testsuite: scp
+          args: -b osmocom:nightly
+          timer: H 11 * * *
+          email: jenkins-notifications@lists.osmocom.org acetcom@gmail.com
+
       # ---------------------------------------------
       # Debian latest
       # ---------------------------------------------
@@ -569,6 +575,11 @@
 
       - ttcn3-nrf-test-ogs-latest:
           testsuite: nrf
+          args: -b osmocom:latest
+          timer: H 13 * * *
+
+      - ttcn3-scp-test-ogs-latest:
+          testsuite: scp
           args: -b osmocom:latest
           timer: H 13 * * *
 
@@ -846,6 +857,12 @@
 
       - ttcn3-nrf-test-ogs-asan:
           testsuite: nrf
+          args: -b osmocom:nightly:asan
+          timer: H 18 * * *
+          email: jenkins-notifications@lists.osmocom.org acetcom@gmail.com
+
+      - ttcn3-scp-test-ogs-asan:
+          testsuite: scp
           args: -b osmocom:nightly:asan
           timer: H 18 * * *
           email: jenkins-notifications@lists.osmocom.org acetcom@gmail.com
