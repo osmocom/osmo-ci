@@ -559,6 +559,7 @@
 
       - ttcn3-sepp-test-ogs-latest:
           testsuite: sepp
+          disabled: true  # Until open5gs > v2.8.0 is tagged
           args: -b osmocom:latest
           timer: H 13 * * *
 
