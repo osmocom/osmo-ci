@@ -61,6 +61,7 @@ exclude_paths_project() {
 # * DEEP_INDENTATION: warns about many leading tabs, not useful if changing existing code without refactoring
 # * EMBEDDED_FILENAME: this is useful sometimes (e.g. explaining how to use a script), so do not fail here
 # * EMBEDDED_FUNCTION_NAME: often __func__ isn't used, arguably not much benefit in changing this when touching code
+# * ENOSYS: complains about using ENOSYS, which doesn't make sense outside of the kernel
 # * EXECUTE_PERMISSIONS: not followed, files need to be executable: git-version-gen, some in debian/
 # * FILE_PATH_CHANGES: we don't use a MAINTAINERS file
 # * GLOBAL_INITIALISERS: we initialise globals to NULL for talloc ctx (e.g. *tall_lapd_ctx = NULL)
@@ -100,6 +101,7 @@ run_checkpatch() {
 		--ignore DEEP_INDENTATION \
 		--ignore EMBEDDED_FILENAME \
 		--ignore EMBEDDED_FUNCTION_NAME \
+		--ignore ENOSYS \
 		--ignore EXECUTE_PERMISSIONS \
 		--ignore FILE_PATH_CHANGES \
 		--ignore GLOBAL_INITIALISERS \
